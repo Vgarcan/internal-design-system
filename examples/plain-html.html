@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internal Design System example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Example application home">
+      <span class="brand-symbol" aria-hidden="true">EX</span>
+      <span class="brand-copy">
+        <span class="brand-kicker">Internal application</span>
+        <span class="brand-title">Example workspace</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="#" aria-current="page">Overview</a>
+      <a href="#">Records</a>
+      <a href="#">Settings</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="workspace-head">
+      <div class="workspace-title">
+        <h1>Delivery overview</h1>
+        <p>Synthetic content showing the minimum reusable structure.</p>
+      </div>
+      <div class="workspace-actions">
+        <button class="button primary" type="button">Add record</button>
+      </div>
+    </div>
+
+    <div class="grid grid-start">
+      <article class="card span-8">
+        <div class="workspace-section-head">
+          <h2>Current work</h2>
+          <span class="badge progress">In progress</span>
+        </div>
+        <p class="intro">Use cards to group related information and actions.</p>
+        <div class="status-meter" role="progressbar" aria-label="Current work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+          <span class="status-meter-fill s-60"></span>
+        </div>
+      </article>
+      <aside class="card span-4">
+        <h2>Next action</h2>
+        <p class="intro">Review the example record and confirm its owner.</p>
+        <button class="button" type="button">Open record</button>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/design-system.js" defer></script>
+</body>
+</html>
+

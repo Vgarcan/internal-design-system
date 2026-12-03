@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive reference for the reusable Internal Design System extracted from Advisory Hub.">
+  <title>Internal Design System</title>
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/style-guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Internal Design System home">
+      <span class="brand-symbol" aria-hidden="true">IDS</span>
+      <span class="brand-copy">
+        <span class="brand-kicker">Internal tooling</span>
+        <span class="brand-title">Internal Design System</span>
+        <span class="brand-subtitle">Advisory Hub visual language</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#foundations">Foundations</a>
+      <a href="#components">Components</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#integration">Integration</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="menu-trigger" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="guide-shell">
+    <section class="guide-hero" aria-labelledby="guide-title">
+      <div>
+        <span class="eyebrow">Version 1.0 · extracted system</span>
+        <h1 id="guide-title">A precise, reusable visual language for internal applications.</h1>
+        <p>Framework-independent CSS, tokens and accessible behaviours extracted from the established Advisory Hub interface.</p>
+      </div>
+      <div class="guide-source">
+        <strong>Verified source</strong>
+        <span>Vgarcan/TQA_Advisory_HUB</span>
+        <code>main@c0ce088b4e03f67f13a2e66695ae36d93f2d6c34</code>
+        <span>Extracted 3 December 2026</span>
+      </div>
+    </section>
+
+    <div class="guide-layout">
+      <aside class="guide-nav" aria-label="Style guide sections">
+        <nav class="wsside">
+          <div class="wsside-groups">
+            <div class="wsside-group">
+              <h2>Introduction</h2>
+              <a href="#overview"><span class="side-label">Overview</span></a>
+              <a href="#principles"><span class="side-label">Principles</span></a>
+              <a href="#architecture"><span class="side-label">Architecture</span></a>
+            </div>
+            <div class="wsside-group">
+              <h2>Foundations</h2>
+              <a href="#colour"><span class="side-label">Colour</span></a>
+              <a href="#typography"><span class="side-label">Typography</span></a>
+              <a href="#spacing"><span class="side-label">Spacing</span></a>
+              <a href="#shape-depth"><span class="side-label">Shape and depth</span></a>
+              <a href="#iconography"><span class="side-label">Iconography</span></a>
+              <a href="#themes"><span class="side-label">Themes</span></a>
+            </div>
+            <div class="wsside-group">
+              <h2>Reference</h2>
+              <a href="#components"><span class="side-label">Components</span></a>
+              <a href="#patterns"><span class="side-label">Layout patterns</span></a>
+              <a href="#integration"><span class="side-label">Integration</span></a>
+              <a href="#licensing"><span class="side-label">Licensing</span></a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <main id="main" class="guide-content" tabindex="-1">
+        <section id="overview" class="guide-section">
+          <header>
+            <h2>Overview</h2>
+            <p>The system packages the current Advisory Hub identity as reusable CSS, design tokens and small progressive behaviours. It contains no application data, Django tags or backend dependencies.</p>
+          </header>
+
+          <div class="grid grid-start">
+            <article class="card span-4">
+              <span class="eyebrow">Visual identity</span>
+              <h3>Calm, precise and operational</h3>
+              <p class="intro">Dark structural chrome, quiet surfaces, square geometry and mint-green action cues create a serious internal-tool character.</p>
+            </article>
+            <article class="card span-4">
+              <span class="eyebrow">Technology</span>
+              <h3>Native web platform</h3>
+              <p class="intro">Standard HTML, modular CSS and vanilla JavaScript keep adoption independent of any application framework.</p>
+            </article>
+            <article class="card span-4">
+              <span class="eyebrow">Governance</span>
+              <h3>One shared source</h3>
+              <p class="intro">Tokens and components are maintained centrally. Adopting applications render classes rather than duplicate declarations.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="principles" class="guide-section">
+          <header>
+            <h2>Design principles</h2>
+            <p>The principles are derived from the source rules and repeated implementation decisions in Advisory Hub.</p>
+          </header>
+          <ol class="timeline">
+            <li>
+              <div class="timeline-head"><span class="timeline-date">01</span><h3 class="timeline-title">Clarity before decoration</h3></div>
+              <p>State, hierarchy and next action should be visible without ornamental UI.</p>
+            </li>
+            <li>
+              <div class="timeline-head"><span class="timeline-date">02</span><h3 class="timeline-title">Shared rules before local fixes</h3></div>
+              <p>Use existing classes and tokens. Reusable improvements belong in the component layer.</p>
+            </li>
+            <li>
+              <div class="timeline-head"><span class="timeline-date">03</span><h3 class="timeline-title">Progressive enhancement</h3></div>
+              <p>Native controls remain usable when JavaScript is unavailable.</p>
+            </li>
+            <li>
+              <div class="timeline-head"><span class="timeline-date">04</span><h3 class="timeline-title">Honest states</h3></div>
+              <p>Empty, planned and unavailable capabilities are explained directly.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="architecture" class="guide-section">
+          <header>
+            <h2>Architecture</h2>
+            <p>The import order mirrors the source cascade. Applications load one CSS entry point and may add behaviour only where a demonstrated component requires it.</p>
+          </header>
+          <div class="guide-example">
+            <div class="guide-meta">
+              <div><dt>CSS entry point</dt><dd><code>assets/css/main.css</code></dd></div>
+              <div><dt>Token source of truth</dt><dd><code>assets/css/tokens.css</code></dd></div>
+              <div><dt>Machine-readable mirror</dt><dd><code>assets/tokens/tokens.json</code></dd></div>
+              <div><dt>Runtime dependencies</dt><dd>None</dd></div>
+            </div>
+            <details class="guide-code" open>
+              <summary>Minimum installation</summary>
+              <button type="button" class="button small ghost guide-copy" data-copy-target="code-install">Copy</button>
+              <pre><code id="code-install">&lt;script src="assets/js/theme.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="assets/css/main.css"&gt;
+&lt;script src="assets/js/design-system.js" defer&gt;&lt;/script&gt;</code></pre>
+            </details>
+          </div>
+        </section>
+
+        <section id="foundations" class="guide-section">
+          <header>
+            <h2>Foundations</h2>
+            <p>The foundations preserve the values and behaviours defined by the audited Advisory Hub token and component files.</p>
+          </header>
+
+          <section id="colour" class="guide-subsection">
+            <h3>Colour palette</h3>
+            <p>Copy a token value for inspection. Product CSS should consume the custom property rather than paste the HEX value.</p>
+            <div class="guide-colours">
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-ink"></div><div class="guide-swatch-copy"><span><b>Ink</b><code>--ink · #1b1b1b</code></span><button class="button small ghost" type="button" data-copy-value="var(--ink)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-foundation"></div><div class="guide-swatch-copy"><span><b>Foundation</b><code>--foundation · #000000</code></span><button class="button small ghost" type="button" data-copy-value="var(--foundation)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-charcoal"></div><div class="guide-swatch-copy"><span><b>Charcoal</b><code>--charcoal · #1e1e1e</code></span><button class="button small ghost" type="button" data-copy-value="var(--charcoal)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-green"></div><div class="guide-swatch-copy"><span><b>Green</b><code>--green · #82ffcf</code></span><button class="button small ghost" type="button" data-copy-value="var(--green)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-red"></div><div class="guide-swatch-copy"><span><b>Red</b><code>--red · #ef6461</code></span><button class="button small ghost" type="button" data-copy-value="var(--red)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-amber"></div><div class="guide-swatch-copy"><span><b>Amber</b><code>--amber · #f6bf4f</code></span><button class="button small ghost" type="button" data-copy-value="var(--amber)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-surface"></div><div class="guide-swatch-copy"><span><b>Surface</b><code>--surface · #ffffff</code></span><button class="button small ghost" type="button" data-copy-value="var(--surface)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-gray"></div><div class="guide-swatch-copy"><span><b>Grey</b><code>--gray · #f6f6f6</code></span><button class="button small ghost" type="button" data-copy-value="var(--gray)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-line"></div><div class="guide-swatch-copy"><span><b>Line</b><code>--line · #dbd8d2</code></span><button class="button small ghost" type="button" data-copy-value="var(--line)">Copy</button></div></article>
+              <article class="guide-swatch"><div class="guide-swatch-colour swatch-muted"></div><div class="guide-swatch-copy"><span><b>Muted</b><code>--muted · #66706d</code></span><button class="button small ghost" type="button" data-copy-value="var(--muted)">Copy</button></div></article>
+            </div>
+
+            <div class="guide-example">
+              <div class="table-scroll" tabindex="0" aria-label="Semantic colour tokens">
+                <table class="data guide-token-table">
+                  <caption>Semantic colours and intended roles</caption>
+                  <thead><tr><th scope="col">Role</th><th scope="col">Token</th><th scope="col">Light value</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Positive text</th><td><code>--positive-text</code></td><td>#1d6b4f</td></tr>
+                    <tr><th scope="row">Danger text</th><td><code>--danger-text</code></td><td>#94322f</td></tr>
+                    <tr><th scope="row">Warning text</th><td><code>--warning-text</code></td><td>#8a5e10</td></tr>
+                    <tr><th scope="row">Information text</th><td><code>--info-text</code></td><td>#40607a</td></tr>
+                    <tr><th scope="row">Link</th><td><code>--link</code></td><td>#245f4b</td></tr>
+                    <tr><th scope="row">Control border</th><td><code>--control-border</code></td><td>#abb1af</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="typography" class="guide-subsection">
+            <h3>Typography</h3>
+            <p>TWK Everett is the intended family. This repository uses the documented fallback because font redistribution permission remains unverified.</p>
+            <div class="card">
+              <div class="guide-type-sample"><div class="guide-type-label">Display · 42px · 300</div><div class="guide-display">Make complex work clear.</div></div>
+              <div class="guide-type-sample"><div class="guide-type-label">Page title · 22px · 400</div><div class="guide-page-title">Portfolio overview</div></div>
+              <div class="guide-type-sample"><div class="guide-type-label">Card title · 17px · 300</div><div class="guide-card-title">Delivery readiness</div></div>
+              <div class="guide-type-sample"><div class="guide-type-label">Body · 14px · 300</div><div>Use direct language and keep supporting detail close to the decision it explains.</div></div>
+              <div class="guide-type-sample"><div class="guide-type-label">Mono label · 10px · 400</div><div class="guide-mono">Current status · Ready</div></div>
+            </div>
+          </section>
+
+          <section id="spacing" class="guide-subsection">
+            <h3>Spacing</h3>
+            <p>Advisory Hub uses a recurring observed scale within component declarations. The source does not define named spacing tokens, so these values are documented as implementation evidence rather than formal tokens.</p>
+            <div class="guide-example">
+              <div class="guide-scale" aria-label="Observed spacing values">
+                <span class="guide-space space-4">4</span><span class="guide-space space-6">6</span><span class="guide-space space-8">8</span>
+                <span class="guide-space space-10">10</span><span class="guide-space space-12">12</span><span class="guide-space space-14">14</span>
+                <span class="guide-space space-16">16</span><span class="guide-space space-18">18</span><span class="guide-space space-22">22</span>
+                <span class="guide-space space-24">24</span><span class="guide-space space-28">28px</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="shape-depth" class="guide-subsection">
+            <h3>Borders, radius and shadows</h3>
+            <div class="grid grid-start">
+              <article class="card span-4"><span class="eyebrow">Borders</span><h3>One-pixel structure</h3><p class="intro">Most components use <code>1px solid var(--line)</code>.</p></article>
+              <article class="card span-4"><span class="eyebrow">Radius</span><h3>Mostly square</h3><p class="intro"><code>--radius</code> is 2px, while core controls intentionally use zero radius.</p></article>
+              <article class="card span-4"><span class="eyebrow">Depth</span><h3>Three levels</h3><p class="intro"><code>--shadow</code>, <code>--shadow-floating</code> and <code>--shadow-dialog</code>.</p></article>
+            </div>
+          </section>
+
+          <section id="iconography" class="guide-subsection">
+            <h3>Iconography</h3>
+            <p>The source uses CSS-drawn chevrons, menu bars, dots and compact text marks. It does not load an identified third-party icon library. New icons require a separate licence review and must remain secondary to visible labels.</p>
+            <div class="guide-example-row">
+              <span class="brand-symbol" aria-hidden="true">IDS</span>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="wsside-toggle-icon" aria-hidden="true"></span>
+              <span class="menu-chevron" aria-hidden="true"></span>
+            </div>
+          </section>
+
+          <section id="themes" class="guide-subsection">
+            <h3>Light and dark themes</h3>
+            <p>Both themes use the same semantic token names. The theme script selects a stored preference or the operating-system preference before the first paint.</p>
+            <div class="guide-callout">
+              <strong>Try the live theme</strong>
+              <p>Use the theme control in the top-right header. The choice persists in local storage under <code>internal-design-system-theme</code>.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="components" class="guide-section">
+          <header>
+            <h2>Components</h2>
+            <p>Every component below exists in the audited Advisory Hub CSS. Examples use synthetic content and preserve established class names.</p>
+          </header>
+
+          <section id="buttons" class="guide-subsection">
+            <h3>Buttons</h3>
+            <div class="guide-example">
+              <div class="guide-example-row">
+                <button class="button primary" type="button">Primary action</button>
+                <button class="button" type="button">Default</button>
+                <button class="button ghost" type="button">Ghost</button>
+                <button class="button danger" type="button">Danger</button>
+                <button class="button small" type="button">Small</button>
+                <button class="button" type="button" disabled>Disabled</button>
+                <a class="button" href="#buttons">Anchor button</a>
+              </div>
+              <dl class="guide-meta">
+                <div><dt>Classes</dt><dd><code>.button .primary .ghost .danger .small</code></dd></div>
+                <div><dt>Tokens</dt><dd><code>--ink --green --red --surface</code></dd></div>
+                <div><dt>Use</dt><dd>One primary action per decision area. Use danger only for destructive operations.</dd></div>
+                <div><dt>States</dt><dd>Default, hover, focus-visible and disabled.</dd></div>
+              </dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-buttons">Copy</button><pre><code id="code-buttons">&lt;button class="button primary" type="button"&gt;Save changes&lt;/button&gt;
+&lt;button class="button ghost" type="button"&gt;Cancel&lt;/button&gt;
+&lt;button class="button danger" type="button"&gt;Delete&lt;/button&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="forms" class="guide-subsection">
+            <h3>Inputs, forms and choices</h3>
+            <div class="guide-example">
+              <form>
+                <div class="row">
+                  <div class="field"><label for="example-name">Project name</label><input id="example-name" name="name" value="Service review"></div>
+                  <div class="field"><label for="example-owner">Owner</label><select id="example-owner" name="owner"><option>Delivery team</option><option>Operations team</option></select></div>
+                </div>
+                <div class="field"><label for="example-notes">Notes <span class="required-badge">Required</span></label><textarea id="example-notes" name="notes" rows="3" placeholder="Add concise supporting detail"></textarea></div>
+                <label class="guide-native-choice"><input type="checkbox" name="notify"> Notify contributors when saved</label>
+                <fieldset class="kind-tiles">
+                  <legend><span class="eyebrow">Priority</span></legend>
+                  <div class="kind-grid">
+                    <label class="kind-tile"><input type="radio" name="priority" checked><span class="kind-name">Standard</span><span class="kind-help">Normal review route</span></label>
+                    <label class="kind-tile"><input type="radio" name="priority"><span class="kind-name">Attention</span><span class="kind-help">Needs an earlier response</span></label>
+                  </div>
+                </fieldset>
+              </form>
+              <dl class="guide-meta">
+                <div><dt>Classes</dt><dd><code>.field .row .required-badge .kind-grid .kind-tile</code></dd></div>
+                <div><dt>Tokens</dt><dd><code>--control-border --surface --green --muted</code></dd></div>
+                <div><dt>Guidance</dt><dd>Keep labels visible. Use native checkboxes. Use radio tiles when options need short explanations.</dd></div>
+                <div><dt>States</dt><dd>Hover, focus, required, selected and disabled native controls.</dd></div>
+              </dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-form">Copy</button><pre><code id="code-form">&lt;div class="field"&gt;
+  &lt;label for="project-name"&gt;Project name&lt;/label&gt;
+  &lt;input id="project-name" name="name"&gt;
+&lt;/div&gt;
+&lt;div class="field"&gt;
+  &lt;label for="status"&gt;Status&lt;/label&gt;
+  &lt;select id="status" name="status"&gt;...&lt;/select&gt;
+&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="dropdowns" class="guide-subsection">
+            <h3>Dropdown menu</h3>
+            <div class="guide-example">
+              <div class="guide-example-row guide-menu-stage">
+                <details class="app-menu">
+                  <summary class="menu-trigger">Actions <span class="menu-chevron" aria-hidden="true"></span></summary>
+                  <div class="menu-panel">
+                    <button class="menu-item" type="button"><span><b>Duplicate view</b><small>Create a working copy</small></span><kbd>D</kbd></button>
+                    <div class="menu-separator"></div>
+                    <button class="menu-item" type="button"><span><b>Export data</b><small>Download a local file</small></span><kbd>E</kbd></button>
+                  </div>
+                </details>
+              </div>
+              <dl class="guide-meta">
+                <div><dt>Classes</dt><dd><code>.app-menu .menu-trigger .menu-panel .menu-item</code></dd></div>
+                <div><dt>Mechanism</dt><dd>Native <code>details</code> and <code>summary</code> with outside-click and Escape enhancement.</dd></div>
+              </dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-menu">Copy</button><pre><code id="code-menu">&lt;details class="app-menu"&gt;
+  &lt;summary class="menu-trigger"&gt;Actions&lt;/summary&gt;
+  &lt;div class="menu-panel"&gt;
+    &lt;button class="menu-item" type="button"&gt;Export&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="tables" class="guide-subsection">
+            <h3>Tables</h3>
+            <div class="guide-example">
+              <div class="table-scroll" tabindex="0" aria-label="Example delivery records">
+                <table class="data">
+                  <caption>Example delivery records</caption>
+                  <thead><tr><th scope="col">Work item</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="cell-actions">Action</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" class="cell-name">Data review<span class="cell-sub">Updated today</span></th><td>Analysis team</td><td><span class="badge live">Ready</span></td><td class="cell-actions"><a href="#tables">Open</a></td></tr>
+                    <tr><th scope="row" class="cell-name">Control mapping<span class="cell-sub">Updated yesterday</span></th><td>Delivery team</td><td><span class="badge progress">In progress</span></td><td class="cell-actions"><a href="#tables">Open</a></td></tr>
+                    <tr class="is-muted"><th scope="row" class="cell-name">Archived sample</th><td>Example owner</td><td><span class="badge exploring">Archived</span></td><td class="cell-actions">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="guide-meta">
+                <div><dt>Classes</dt><dd><code>.table-scroll table.data .cell-name .cell-sub .cell-actions</code></dd></div>
+                <div><dt>Accessibility</dt><dd>The scroll wrapper is keyboard focusable and the first column uses row headers.</dd></div>
+              </dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-table">Copy</button><pre><code id="code-table">&lt;div class="table-scroll" tabindex="0"&gt;
+  &lt;table class="data"&gt;
+    &lt;caption&gt;Delivery records&lt;/caption&gt;
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody&gt;...&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="cards" class="guide-subsection">
+            <h3>Cards and panels</h3>
+            <div class="guide-example">
+              <div class="grid grid-start">
+                <article class="card span-6"><span class="eyebrow">Current state</span><h2>Delivery summary</h2><p class="intro">A neutral surface for grouped information and actions.</p><a class="button small" href="#cards">View detail</a></article>
+                <article class="card tool-card span-6"><div class="tool-card-head"><h2>Assessment</h2><span class="badge live">Available</span></div><p>Use a green top rule for an active tool card.</p><div class="tool-card-actions"><button class="button small primary" type="button">Open</button></div></article>
+              </div>
+              <dl class="guide-meta"><div><dt>Classes</dt><dd><code>.card .tool-card</code></dd></div><div><dt>Tokens</dt><dd><code>--surface --line --shadow --green</code></dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-card">Copy</button><pre><code id="code-card">&lt;article class="card"&gt;
+  &lt;h2&gt;Delivery summary&lt;/h2&gt;
+  &lt;p class="intro"&gt;Supporting information.&lt;/p&gt;
+&lt;/article&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="badges" class="guide-subsection">
+            <h3>Status badges</h3>
+            <div class="guide-example">
+              <div class="guide-example-row">
+                <span class="badge live">Live</span><span class="badge progress">In progress</span><span class="badge next">Next</span>
+                <span class="badge exploring">Exploring</span><span class="badge open">Open</span><span class="badge investigating">Investigating</span>
+                <span class="badge added">Added</span><span class="badge changed">Changed</span><span class="badge fixed">Fixed</span><span class="badge security">Security</span>
+              </div>
+              <dl class="guide-meta"><div><dt>Class</dt><dd><code>.badge</code> with a documented semantic modifier.</dd></div><div><dt>Guidance</dt><dd>Use concise labels. Do not rely on colour because every badge includes visible text.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-badge">Copy</button><pre><code id="code-badge">&lt;span class="badge live"&gt;Live&lt;/span&gt;
+&lt;span class="badge progress"&gt;In progress&lt;/span&gt;
+&lt;span class="badge open"&gt;Open&lt;/span&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="feedback" class="guide-subsection">
+            <h3>Alerts, messages and toasts</h3>
+            <div class="guide-example">
+              <div class="messages" role="status">
+                <div class="message success"><b>Success</b><span>Changes were saved.</span><button class="message-dismiss" type="button" aria-label="Dismiss this message" data-message-dismiss>×</button></div>
+                <div class="message warning"><b>Warning</b><span>Two records still need review.</span><button class="message-dismiss" type="button" aria-label="Dismiss this message" data-message-dismiss>×</button></div>
+                <div class="message error"><b>Error</b><span>The update could not be completed.</span><button class="message-dismiss" type="button" aria-label="Dismiss this message" data-message-dismiss>×</button></div>
+              </div>
+              <div class="notice"><p><strong>Attention</strong></p><p>Confirm the evidence before completing this step.</p></div>
+              <div class="guide-example-row">
+                <button class="button" type="button" data-toast-demo data-toast-message="Example saved successfully">Show success toast</button>
+                <button class="button ghost" type="button" data-toast-demo data-toast-tone="neutral" data-toast-message="Example information">Show neutral toast</button>
+                <button class="button danger" type="button" data-toast-demo data-toast-tone="error" data-toast-message="Example action failed">Show error toast</button>
+              </div>
+              <dl class="guide-meta"><div><dt>Classes</dt><dd><code>.message .success .warning .error .notice .toast</code></dd></div><div><dt>Guidance</dt><dd>Persistent warnings and errors need a dismiss control. Toasts are brief confirmations.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-feedback">Copy</button><pre><code id="code-feedback">&lt;div class="messages" role="status"&gt;
+  &lt;div class="message success"&gt;
+    &lt;b&gt;Success&lt;/b&gt;&lt;span&gt;Changes were saved.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="toastRegion" class="toast-region" aria-live="polite"&gt;&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="modals" class="guide-subsection">
+            <h3>Modal dialog</h3>
+            <div class="guide-example">
+              <div class="guide-example-row"><button class="button primary" type="button" data-dialog-open="exampleDialog">Open dialog</button></div>
+              <dl class="guide-meta"><div><dt>Class</dt><dd><code>.assistant-dialog</code> on a native <code>dialog</code>.</dd></div><div><dt>Accessibility</dt><dd>The browser traps focus. The enhancement returns focus to the opener after close.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-dialog">Copy</button><pre><code id="code-dialog">&lt;dialog class="assistant-dialog" id="exampleDialog"&gt;
+  &lt;header class="assistant-dialog-head"&gt;...&lt;/header&gt;
+  &lt;div&gt;Dialog content&lt;/div&gt;
+&lt;/dialog&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="navigation" class="guide-subsection">
+            <h3>Navigation and sidebars</h3>
+            <div class="guide-example">
+              <nav class="wstabs tab-strip" aria-label="Example sections">
+                <a href="#navigation" aria-current="page">Overview <span class="tab-count">4</span></a>
+                <a href="#navigation">People <span class="tab-count">12</span></a>
+                <a href="#navigation">Systems <span class="tab-count is-zero">0</span></a>
+                <a href="#navigation">Evidence <span class="tab-count">8</span></a>
+              </nav>
+              <div class="workspace-shell">
+                <nav class="wsside" aria-label="Example workspace">
+                  <div class="wsside-group"><h2>Workspace</h2><a href="#navigation" aria-current="page"><span class="side-label">Overview</span><span class="side-count">4</span></a><a href="#navigation"><span class="side-label">Records</span><span class="side-count">18</span></a><span class="side-planned"><span class="side-label">Archive</span><span class="side-count">Planned</span></span></div>
+                </nav>
+                <div>
+                  <div class="workspace-head"><div class="workspace-title"><h2>Example workspace</h2><p>Content remains flexible beside a 230px navigation rail.</p></div></div>
+                  <div class="card"><p class="intro">At tablet and phone widths the shell becomes one column.</p></div>
+                </div>
+              </div>
+              <dl class="guide-meta"><div><dt>Classes</dt><dd><code>.topbar .topnav .wstabs .workspace-shell .wsside</code></dd></div><div><dt>Current state</dt><dd>Use <code>aria-current="page"</code> as the shared visual and accessibility hook.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-navigation">Copy</button><pre><code id="code-navigation">&lt;div class="workspace-shell"&gt;
+  &lt;nav class="wsside" aria-label="Workspace"&gt;
+    &lt;a href="/overview" aria-current="page"&gt;Overview&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;section&gt;...&lt;/section&gt;
+&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="tabs" class="guide-subsection">
+            <h3>Tabs</h3>
+            <div class="guide-example" data-tabs>
+              <div class="tabs" role="tablist" aria-label="Example report views">
+                <button class="tab active" type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Summary</button>
+                <button class="tab" type="button" role="tab" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false" tabindex="-1">Evidence</button>
+                <button class="tab" type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+              </div>
+              <div id="panel-summary" class="view active" role="tabpanel" aria-labelledby="tab-summary"><div class="card">Summary content for the synthetic example.</div></div>
+              <div id="panel-evidence" class="view" role="tabpanel" aria-labelledby="tab-evidence" hidden><div class="card">Evidence content for the synthetic example.</div></div>
+              <div id="panel-history" class="view" role="tabpanel" aria-labelledby="tab-history" hidden><div class="card">History content for the synthetic example.</div></div>
+              <dl class="guide-meta"><div><dt>Classes</dt><dd><code>.tabs .tab .view .active</code></dd></div><div><dt>Keyboard</dt><dd>Arrow keys, Home and End move between tabs.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-tabs">Copy</button><pre><code id="code-tabs">&lt;div data-tabs&gt;
+  &lt;div class="tabs" role="tablist"&gt;
+    &lt;button class="tab active" role="tab" aria-selected="true"
+            aria-controls="panel-one"&gt;Summary&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="panel-one" class="view active" role="tabpanel"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="progress" class="guide-subsection">
+            <h3>Progress indicators</h3>
+            <div class="guide-example">
+              <div class="guide-example-stack">
+                <div><div class="workspace-section-head"><strong>Evidence review</strong><span class="cell-sub">70%</span></div><div class="status-meter" role="progressbar" aria-label="Evidence review" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="status-meter-fill s-70"></span></div></div>
+                <div><div class="workspace-section-head"><strong>Control mapping</strong><span class="cell-sub">40%</span></div><div class="status-meter" role="progressbar" aria-label="Control mapping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="status-meter-fill s-40"></span></div></div>
+              </div>
+              <dl class="guide-meta"><div><dt>Classes</dt><dd><code>.status-meter .status-meter-fill .s-0</code> through <code>.s-100</code>.</dd></div><div><dt>Guidance</dt><dd>Expose the numeric value through progressbar attributes and visible text.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-progress">Copy</button><pre><code id="code-progress">&lt;div class="status-meter" role="progressbar"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"&gt;
+  &lt;span class="status-meter-fill s-70"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="empty-states" class="guide-subsection">
+            <h3>Empty states</h3>
+            <div class="guide-example">
+              <div class="workspace-empty"><strong>No records yet</strong><p>Add the first record when information becomes available.</p><button class="button primary" type="button">Add record</button></div>
+              <dl class="guide-meta"><div><dt>Class</dt><dd><code>.workspace-empty</code></dd></div><div><dt>Guidance</dt><dd>Explain the state, its meaning and the next valid action. Do not imply an error.</dd></div></dl>
+              <details class="guide-code"><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-empty">Copy</button><pre><code id="code-empty">&lt;div class="workspace-empty"&gt;
+  &lt;strong&gt;No records yet&lt;/strong&gt;
+  &lt;p&gt;Add the first record when information becomes available.&lt;/p&gt;
+  &lt;button class="button primary" type="button"&gt;Add record&lt;/button&gt;
+&lt;/div&gt;</code></pre></details>
+            </div>
+          </section>
+
+          <section id="tooltips" class="guide-subsection">
+            <h3>Tooltips</h3>
+            <div class="guide-callout">
+              <strong>No dedicated component exists in the audited source.</strong>
+              <p>Use visible supporting text, a native title only for non-essential reinforcement, or the established disclosure pattern. A future tooltip must be designed and governed as a new component.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="patterns" class="guide-section">
+          <header>
+            <h2>Layout patterns</h2>
+            <p>These compositions use existing shell, grid, card, table and form primitives. They show reusable structures rather than application boilerplates.</p>
+          </header>
+          <div class="guide-patterns">
+            <article class="guide-pattern"><div class="guide-pattern-head">Application shell</div><div class="guide-pattern-body"><div class="guide-pattern-nav"><i></i><i></i><i></i><i></i></div><div class="guide-pattern-main"><div class="guide-pattern-title"></div><div class="guide-pattern-bar"></div><div class="guide-pattern-grid"><div class="guide-pattern-card"></div><div class="guide-pattern-card"></div></div></div></div></article>
+            <article class="guide-pattern"><div class="guide-pattern-head">Dashboard</div><div class="guide-pattern-body"><div class="guide-pattern-nav"><i></i><i></i><i></i></div><div class="guide-pattern-main"><div class="guide-pattern-title"></div><div class="guide-pattern-grid"><div class="guide-pattern-card"></div><div class="guide-pattern-card"></div><div class="guide-pattern-card"></div><div class="guide-pattern-card"></div></div></div></div></article>
+            <article class="guide-pattern"><div class="guide-pattern-head">Workspace</div><div class="guide-pattern-body"><div class="guide-pattern-nav"><i></i><i></i><i></i><i></i></div><div class="guide-pattern-main"><div class="guide-pattern-title"></div><div class="guide-pattern-bar"></div><div class="guide-pattern-card"></div></div></div></article>
+            <article class="guide-pattern"><div class="guide-pattern-head">Data management</div><div class="guide-pattern-body"><div class="guide-pattern-nav"><i></i><i></i><i></i></div><div class="guide-pattern-main"><div class="guide-pattern-title"></div><div class="guide-pattern-bar"></div><div class="guide-pattern-bar"></div><div class="guide-pattern-bar"></div></div></div></article>
+            <article class="guide-pattern"><div class="guide-pattern-head">Form</div><div class="guide-pattern-body"><div class="guide-pattern-nav"><i></i><i></i></div><div class="guide-pattern-main"><div class="guide-pattern-title"></div><div class="guide-pattern-bar"></div><div class="guide-pattern-bar"></div><div class="guide-pattern-card"></div></div></div></article>
+            <article class="guide-pattern"><div class="guide-pattern-head">Settings</div><div class="guide-pattern-body"><div class="guide-pattern-nav"><i></i><i></i><i></i></div><div class="guide-pattern-main"><div class="guide-pattern-title"></div><div class="guide-pattern-card"></div><div class="guide-pattern-card"></div></div></div></article>
+          </div>
+
+          <div class="guide-example">
+            <ul class="guide-status-list">
+              <li><span class="badge live">Shell</span><span>Topbar, responsive navigation, optional rail and flexible content.</span></li>
+              <li><span class="badge next">Dashboard</span><span>Page heading, summary strip, cards and prioritised actions.</span></li>
+              <li><span class="badge progress">Workspace</span><span>Persistent context, section tabs and task-focused content.</span></li>
+              <li><span class="badge exploring">Data</span><span>Heading actions, filters, focusable table and honest empty state.</span></li>
+              <li><span class="badge changed">Forms</span><span>Visible labels, grouped rows, guidance and a clear submit area.</span></li>
+              <li><span class="badge fixed">Settings</span><span>Related controls grouped in cards with explicit save boundaries.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="integration" class="guide-section">
+          <header>
+            <h2>Integration guide</h2>
+            <p>Use the same CSS and semantic markup in every stack. Framework adapters should remain thin and should not recreate the visual rules.</p>
+          </header>
+
+          <section class="guide-subsection">
+            <h3>Plain HTML</h3>
+            <details class="guide-code" open><summary>HTML</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-plain">Copy</button><pre><code id="code-plain">&lt;script src="/assets/js/theme.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="/assets/css/main.css"&gt;
+
+&lt;article class="card"&gt;
+  &lt;h2&gt;Delivery summary&lt;/h2&gt;
+  &lt;button class="button primary" type="button"&gt;Continue&lt;/button&gt;
+&lt;/article&gt;
+
+&lt;script src="/assets/js/design-system.js" defer&gt;&lt;/script&gt;</code></pre></details>
+          </section>
+
+          <section class="guide-subsection">
+            <h3>Django</h3>
+            <p>Copy <code>assets</code> into a Django static directory. Load the CSS once in the base template and emit the established classes from templates or widgets.</p>
+            <details class="guide-code"><summary>Django template</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-django">Copy</button><pre><code id="code-django">{% templatetag openblock %} load static {% templatetag closeblock %}
+&lt;script src="{% templatetag openvariable %} static 'js/theme.js' {% templatetag closevariable %}"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="{% templatetag openvariable %} static 'css/main.css' {% templatetag closevariable %}"&gt;
+
+&lt;div class="field"&gt;
+  &lt;label for="{% templatetag openvariable %} form.name.id_for_label {% templatetag closevariable %}"&gt;Name&lt;/label&gt;
+  {% templatetag openvariable %} form.name {% templatetag closevariable %}
+&lt;/div&gt;</code></pre></details>
+          </section>
+
+          <section class="guide-subsection">
+            <h3>React</h3>
+            <p>Import the stylesheet once at the application boundary. Components should render native elements with the documented class names and preserve their accessibility attributes.</p>
+            <details class="guide-code"><summary>React component</summary><button type="button" class="button small ghost guide-copy" data-copy-target="code-react">Copy</button><pre><code id="code-react">import './assets/css/main.css';
+
+export function StatusCard({ title, status }) {
+  return (
+    &lt;article className="card"&gt;
+      &lt;span className="badge live"&gt;{status}&lt;/span&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+    &lt;/article&gt;
+  );
+}</code></pre></details>
+          </section>
+
+          <section class="guide-subsection">
+            <h3>Other web frameworks</h3>
+            <p>Serve the CSS and JavaScript as static assets, then render the documented semantic HTML. Server-side frameworks, static site generators and client frameworks use the same contract. Do not translate the system into framework utility classes at this stage.</p>
+            <div class="guide-callout"><strong>Integration boundary</strong><p>The host application owns routing, data, validation and business state. This repository owns visual tokens, reusable class contracts and progressive interface behaviours.</p></div>
+          </section>
+        </section>
+
+        <section id="licensing" class="guide-section">
+          <header>
+            <h2>Licensing and asset boundaries</h2>
+            <p>The extraction excludes assets whose redistribution rights could not be verified.</p>
+          </header>
+          <div class="grid grid-start">
+            <article class="card span-4"><span class="badge open">Restricted</span><h3>TWK Everett files</h3><p class="intro">Not redistributed. Licensed applications can supply approved files locally.</p></article>
+            <article class="card span-4"><span class="badge investigating">Pending</span><h3>Brand artwork</h3><p class="intro">Logo and background images are excluded pending confirmation of cross-application reuse rights.</p></article>
+            <article class="card span-4"><span class="badge live">Clear</span><h3>Interface symbols</h3><p class="intro">The extracted interface uses CSS-drawn marks and no identified third-party icon library.</p></article>
+          </div>
+          <p>Read <a href="docs/LICENSING.md">the complete licensing review</a> and <a href="docs/LIMITATIONS.md">the deviation record</a> before distributing the system beyond its current internal scope.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="guide-footer">
+    <p>Internal Design System · Source reference <code>c0ce088b4e03f67f13a2e66695ae36d93f2d6c34</code> · Professional English with UK spelling</p>
+  </footer>
+
+  <dialog id="exampleDialog" class="assistant-dialog" aria-labelledby="exampleDialogTitle">
+    <header class="assistant-dialog-head">
+      <span class="assistant-mark" aria-hidden="true">IDS</span>
+      <div class="assistant-dialog-title">
+        <p class="eyebrow">Example modal</p>
+        <h2 id="exampleDialogTitle">Confirm the review</h2>
+        <p>This uses the extracted native dialog shell.</p>
+      </div>
+      <button class="assistant-close" type="button" aria-label="Close dialog" data-dialog-close>×</button>
+    </header>
+    <div class="guide-dialog-body">
+      <p>Review the synthetic example before continuing. Application validation and business actions remain the host application's responsibility.</p>
+      <label class="guide-native-choice"><input type="checkbox"> I have reviewed the information</label>
+    </div>
+    <div class="guide-dialog-actions">
+      <button class="button ghost" type="button" data-dialog-close>Cancel</button>
+      <button class="button primary" type="button" data-dialog-close>Confirm</button>
+    </div>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="assets/js/design-system.js" defer></script>
+</body>
+</html>
+
