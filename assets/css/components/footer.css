@@ -1,0 +1,36 @@
+/*
+ * Site footer. Dark by necessity, not by preference: the Advisory Hub logo is white
+ * with a green accent, so it only reads on a dark ground (same as .topbar).
+ */
+.sitefoot {
+  margin-top: 40px;
+  background: var(--foundation);
+  border-top: 1px solid #303030;
+  color: #9da5a2;
+}
+.sitefoot-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.sitefoot-logo { display: block; flex: 0 0 auto; width: 62px; height: 23px; }
+.sitefoot-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 620px) {
+  .sitefoot-inner { display: grid; gap: 12px; padding: 18px 16px; }
+}
+@media print {
+  .sitefoot { display: none !important; }
+}
+

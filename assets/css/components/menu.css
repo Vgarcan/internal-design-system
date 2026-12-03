@@ -1,0 +1,51 @@
+/* "File"-style dropdown menu (native <details>-based) used in the topbar. */
+.app-menu { position: relative; color: var(--ink); }
+.app-menu > summary { list-style: none; }
+.app-menu > summary::-webkit-details-marker { display: none; }
+.menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 1px solid #5b5b5b;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.menu-trigger:hover,
+.app-menu[open] .menu-trigger { background: var(--green); border-color: var(--green); color: var(--on-accent); }
+.menu-chevron { width: 6px; height: 6px; border-right: 1.5px solid var(--green); border-bottom: 1.5px solid var(--green); transform: rotate(45deg) translateY(-2px); }
+.app-menu[open] .menu-chevron,
+.menu-trigger:hover .menu-chevron { border-color: var(--on-accent); }
+.menu-panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(330px, calc(100vw - 24px));
+  border: 1px solid #bfc4c2;
+  border-radius: 0;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+.menu-item { width: 100%; border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: 11px; display: flex; justify-content: space-between; gap: 14px; text-align: left; }
+.menu-item:hover,
+.menu-item:focus-visible { background: var(--gray); }
+.menu-item > span { display: grid; gap: 2px; }
+.menu-item b { font-size: 12px; font-weight: 400; }
+.menu-item small { color: var(--muted); font-size: 10px; line-height: 1.35; }
+.menu-item kbd { align-self: start; border: 1px solid #d4d7d6; border-bottom-width: 2px; border-radius: 4px; background: #fafafa; padding: 2px 5px; color: #606866; font-size: 9px; font-family: inherit; white-space: nowrap; }
+.menu-separator { height: 1px; background: var(--line); margin: 5px 3px; }
+
+@media print {
+  .app-menu { display: none !important; }
+}
+

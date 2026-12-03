@@ -1,0 +1,70 @@
+/* Small single-purpose helper classes, reused across components. */
+.hidden { display: none !important; }
+
+/* Make the HTML `hidden` attribute actually hide.
+ *
+ * Browsers implement `hidden` as `display: none` in their own stylesheet, which
+ * ANY author rule setting `display` beats -- so an element with a class like
+ * `display: grid` stays visible despite being marked hidden. This bit once:
+ * the avatar fallback initials rendered alongside the photo.
+ *
+ * `!important` is deliberate. `hidden` is a statement of fact about the
+ * document, not a style suggestion, so it should not lose a specificity
+ * contest. Use the attribute for state that JavaScript toggles, and `.hidden`
+ * when it is a styling choice. */
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Spam honeypot: a field a person never sees and never fills in. Moved
+   off-screen rather than display:none, because some bots skip hidden inputs.
+   Its wrapper carries aria-hidden so assistive tech skips it too. */
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Keyboard-only shortcut past the header; visible once focused. */
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  background: var(--green);
+  color: var(--on-accent);
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-250%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Focusing <main> via the skip link should not draw an outline box. */
+main:focus { outline: 0; }
+
+@media print {
+  /* Hidden on the printed report: edit-mode chrome (topbar actions,
+     the discovery-map nav, the side-summary rail, the commandbar). */
+  .edit-only { display: none !important; }
+  .skip-link { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+

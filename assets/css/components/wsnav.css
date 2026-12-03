@@ -1,0 +1,299 @@
+/* Workspace navigation: section tabs and the sidebar.
+ *
+ * Why this exists rather than reusing .subtab: in the frozen prototype .subtab
+ * is only ever applied to a <button>, so it never needed to declare a colour or
+ * text-decoration. Put on an <a>, it inherits the browser's default link
+ * styling and renders as blue underlined text in a box. Patching .subtab would
+ * change the assessment's inventory tabs, which is not this component's call to
+ * make -- so workspace navigation gets its own, and links are styled explicitly.
+ *
+ * The tabs are underline-style: the active section is ink-coloured with a solid
+ * green rule beneath it, everything else is muted with no border and no fill.
+ * Counts sit beside each label so it is obvious where the content is before
+ * clicking. Nothing here competes with the cards below it. */
+
+/* --- Section tabs ----------------------------------------------------- */
+
+.wstabs {
+    /* The baseline rule the active tab sits on. Drawn on the container so it
+     * spans the full width even when the tabs do not. */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.wstabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    /* The 2px transparent border is the inactive half of the active underline:
+     * declaring it here keeps the label from shifting by 2px on activation. */
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 9px 13px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wstabs a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--line);
+    text-decoration: none;
+}
+
+/* aria-current is the hook, so the visual state cannot drift from the state
+ * assistive technology is given. */
+.wstabs a[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--green);
+    font-weight: 700;
+}
+
+.wstabs a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+}
+
+/* Count beside the label. Tabular figures so the tabs do not jiggle as numbers
+ * change width. */
+.wstabs .tab-count {
+    min-width: 1.6em;
+    padding: 1px 5px;
+    border-radius: 9px;
+    background: var(--gray);
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.wstabs a[aria-current="page"] .tab-count {
+    background: var(--soft-green);
+    color: var(--positive-text);
+}
+
+/* A count of zero is information too -- the section is empty -- so it is shown,
+ * just quieter. */
+.wstabs .tab-count.is-zero { opacity: .55; }
+
+/* --- Sidebar ---------------------------------------------------------- */
+
+.wsside {
+    position: sticky;
+    top: 18px;
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    max-height: calc(100vh - 36px);
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 10px;
+}
+
+/* Keep the rail scrollable without adding a second strong visual rail beside
+ * the page. Wheel, trackpad, touch and keyboard scrolling remain available. */
+.wsside { scrollbar-width: none; }
+.wsside::-webkit-scrollbar { display: none; }
+
+.wsside-group {
+    display: grid;
+    gap: 2px;
+    /* Groups are separated by space, not by rules: five hairlines in a 230px
+     * column reads as clutter. */
+    margin-top: 12px;
+}
+
+.wsside-group:first-child { margin-top: 0; }
+
+.wsside-group h2 {
+    margin: 0 0 3px;
+    padding: 0 9px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.wsside a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-left: 2px solid transparent;
+    padding: 7px 9px;
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.wsside a:hover {
+    background: var(--gray);
+    text-decoration: none;
+}
+
+.wsside a[aria-current="page"] {
+    border-left-color: var(--green);
+    background: var(--soft-green);
+    font-weight: 700;
+}
+
+.wsside a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+}
+
+.wsside .side-label { flex: 1 1 auto; min-width: 0; }
+
+.wsside .side-count {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A count that means "something needs you", not "how many exist". */
+.wsside .side-count.is-alert {
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--soft-red);
+    color: #94322f;
+    font-weight: 700;
+}
+
+.wsside a[aria-current="page"] .side-count { color: inherit; }
+
+/* A section that exists but has nothing behind it yet. Never a dead link: it is
+ * not a link at all, and it says why. */
+.wsside .side-planned {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: default;
+}
+
+.wsside .side-planned .side-count {
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* --- Collapsing the sidebar ------------------------------------------- */
+
+/* The groups sit in one wrapper so collapsing hides a single element. */
+.wsside-groups { display: grid; gap: 2px; }
+
+.wsside-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 6px 9px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.wsside-toggle:hover { border-color: var(--ink); color: var(--ink); }
+.wsside-toggle:focus-visible { outline: 2px solid var(--green); }
+
+/* A chevron drawn with borders: no icon font, no image. */
+.wsside-toggle-icon {
+    width: 7px;
+    height: 7px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.workspace-shell.is-rail-collapsed { grid-template-columns: 48px minmax(0, 1fr); }
+.is-rail-collapsed .wsside { padding: 6px; }
+.is-rail-collapsed .wsside-groups { display: none; }
+.is-rail-collapsed .wsside-toggle { justify-content: center; margin: 0; padding: 10px 0; }
+.is-rail-collapsed .wsside-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.is-rail-collapsed .wsside-toggle-icon { transform: rotate(-135deg); }
+
+/* --- Narrow widths ---------------------------------------------------- */
+
+@media (max-width: 940px) {
+    .wsside {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        overscroll-behavior-y: auto;
+        /* Horizontal, grouped labels dropped. A vertical stack of eleven items
+         * would push the page content off the first screen; the group headings
+         * are what goes, because the items are self-describing. */
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .wsside-group,
+    .wsside-groups {
+        display: contents;
+    }
+
+    .wsside-toggle { width: auto; margin: 0; }
+    .workspace-shell.is-rail-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .is-rail-collapsed .wsside-groups { display: none; }
+    .is-rail-collapsed .wsside-toggle { padding: 6px 9px; }
+    .is-rail-collapsed .wsside-toggle-label { position: static; width: auto; height: auto; clip: auto; }
+
+    .wsside-group h2 { display: none; }
+
+    .wsside a,
+    .wsside .side-planned {
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        padding: 7px 10px;
+    }
+
+    .wsside a[aria-current="page"] {
+        border-left-color: transparent;
+        border-bottom-color: var(--green);
+    }
+
+    /* Tabs scroll sideways rather than stacking into three rows. */
+    .wstabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        /* Room for the scrollbar so it does not sit on the baseline rule. */
+        padding-bottom: 2px;
+    }
+}
+
+@media (max-width: 620px) {
+    .wstabs a { padding: 9px 10px; font-size: 13px; }
+    .wsside { padding: 8px; }
+}
+
+@media print {
+    .wsside { display: none; }
+    .wstabs { display: none; }
+}
+

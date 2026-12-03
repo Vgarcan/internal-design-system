@@ -1,0 +1,34 @@
+/*
+ * Internal Design System — public stylesheet entry point.
+ *
+ * Import order is deliberate and follows the audited Advisory Hub cascade.
+ * Applications should load this file rather than individual modules.
+ */
+@import url("tokens.css");
+@import url("fonts.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("utilities.css");
+
+@import url("components/buttons.css");
+@import url("components/cards.css");
+@import url("components/tabs.css");
+@import url("components/forms.css");
+@import url("components/choices.css");
+@import url("components/navigation.css");
+@import url("components/menu.css");
+@import url("components/workspace.css");
+@import url("components/wsnav.css");
+@import url("components/table.css");
+@import url("components/overview.css");
+@import url("components/roadmap.css");
+@import url("components/guidance.css");
+@import url("components/notices.css");
+@import url("components/messages.css");
+@import url("components/toast.css");
+@import url("components/dialogs.css");
+@import url("components/strip.css");
+@import url("components/footer.css");
+
+@import url("themes.css");
+

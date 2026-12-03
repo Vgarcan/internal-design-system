@@ -1,0 +1,126 @@
+/*
+ * Field/input primitives shared by every form in the project.
+ *
+ * ORDER IS LOAD-BEARING in two places below, because the rules involved have
+ * identical specificity and the later one wins. Both orderings reproduce the
+ * frozen prototype, where the brand sheet was the last <link> and therefore
+ * overrode app.css:
+ *   1. `.field label` must precede `.field-title > label`  (both 0,1,1)
+ *   2. `.meta-grid input` must precede `.field input`      (both 0,1,1)
+ * Swapping either one silently changes weights, margins and padding.
+ */
+.field,
+.field-top,
+.field-title,
+.answer-control,
+.question-support { min-width: 0; }
+.field { margin: 11px 0; }
+.field-top { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-content: stretch; gap: 8px; }
+.field-title { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 7px; min-width: 0; }
+
+/* Generic field label... */
+.field label { font-weight: 700; display: block; margin-bottom: 4px; }
+/* ...deliberately overridden for the question headings in the workbench. */
+.field-title > label { margin: 0; min-width: 0; color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }
+
+/* Compact inputs in the evidence/notes grid... */
+.meta-grid input,
+.meta-grid select,
+.meta-grid textarea { font-size: 12px; padding: 6px; }
+/* ...whose padding the shared control rule below intentionally takes back. */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 42px;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 0;
+  padding: 10px 12px;
+  font-weight: 300;
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover { border-color: #686f6d; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--green); outline: 0; }
+/* No min-height here: the shared 42px above is what the brand sheet settled on. */
+.field textarea { resize: vertical; }
+
+.answer-control { margin-top: 8px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.help-link { border: 0; background: transparent; text-decoration: underline; color: var(--muted); font-size: 12px; padding: 0; }
+
+.required-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0;
+  background: #ecefed;
+  color: #5d6562;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* "Evidence & notes" disclosure attached to a field. */
+.question-meta { margin: 0; border-top: 0; padding-top: 0; }
+.question-meta summary { font-size: 12px; color: var(--muted); cursor: pointer; }
+.meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+.meta-grid label { font-size: 12px; font-weight: 700; }
+.question-meta .meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 2px 10px 11px; margin: 0; }
+.question-meta .meta-grid > div { padding: 8px; border: 1px solid #e6e8e7; border-radius: 0; background: #fff; }
+.question-meta .meta-grid label { margin-bottom: 4px; color: #59615e; }
+.question-meta .meta-grid input { border-color: #d1d5d4; }
+
+@media (max-width: 620px) {
+  .row, .meta-grid { grid-template-columns: 1fr; }
+  .field-top { align-items: flex-start; gap: 8px; }
+  .field-title { display: grid; gap: 4px; }
+  .required-badge { width: max-content; }
+  .question-meta .meta-grid { grid-template-columns: 1fr; }
+}
+
+/* File inputs.
+ *
+ * The shared `.field input` rule above already gives a file input its box, but
+ * the button *inside* it is drawn by the browser and arrives with rounded
+ * corners, a grey gradient and a system font -- three things this design system
+ * does not have anywhere else. `::file-selector-button` is the standard hook for
+ * it, so the values here are copied from .button rather than invented, and the
+ * control reads as ours.
+ *
+ * The padding is reduced from the shared 10px because the button sits inside the
+ * box: the default would make the control taller than every field beside it.
+ */
+.field input[type="file"] {
+  padding: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.field input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  min-height: 28px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.field input[type="file"]::file-selector-button:hover {
+  border-color: var(--green);
+  background: var(--green);
+}
+

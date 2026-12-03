@@ -1,0 +1,47 @@
+/* Tab strips on narrow screens.
+ *
+ * A row of links that does not fit a phone: the project and client tabs
+ * (.wstabs) and Discovery's section links (.discovery-subnav). Wrapping them
+ * stacked the Discovery links into three rows above the content; leaving them to
+ * scroll hid the active tab and showed a browser scrollbar. A strip opts in with
+ * the .tab-strip class, and on a narrow screen becomes one row that scrolls
+ * sideways, with no scrollbar, and with a soft fade on whichever edge has more
+ * tabs beyond it. js/tabstrip.js scrolls the current tab into view and sets
+ * .is-fade-start / .is-fade-end; without it the strip still scrolls.
+ *
+ * Owned here, by its own class, and NOT by naming .wstabs or .discovery-subnav:
+ * a class a component file defines must not be restyled from another file
+ * (discovery.tests.test_boundaries checks this for Discovery).
+ *
+ * Loaded after wsnav.css and discovery.css on purpose: .tab-strip ties with their
+ * wrapping rules on specificity, so the later file wins. */
+
+@media (max-width: 940px) {
+    .tab-strip {
+        --fade-start: 0px;
+        --fade-end: 0px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+    }
+
+    .tab-strip::-webkit-scrollbar { display: none; }
+
+    .tab-strip > a {
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+    }
+
+    .tab-strip.is-fade-start { --fade-start: 28px; }
+    .tab-strip.is-fade-end { --fade-end: 28px; }
+}
+
+@media print {
+    .tab-strip { -webkit-mask-image: none; mask-image: none; }
+}
+

@@ -1,0 +1,170 @@
+/*
+ * Dark presentation layer.
+ *
+ * Brand chrome is already dark in both themes. This file changes content
+ * surfaces and the older component colours that pre-date semantic tokens.
+ * It loads last so page components cannot accidentally restore a light panel.
+ */
+:root[data-theme="dark"] body { color-scheme: dark; }
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .menu-panel,
+:root[data-theme="dark"] .assistant-dialog,
+:root[data-theme="dark"] .shot-viewer,
+:root[data-theme="dark"] .table-scroll {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .button,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .assistant-pick,
+:root[data-theme="dark"] .assistant-form textarea {
+  border-color: var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder { color: var(--placeholder); opacity: 1; }
+
+:root[data-theme="dark"] .commandbar { border-color: var(--line); }
+:root[data-theme="dark"] .commandbar-route,
+:root[data-theme="dark"] .subtab,
+:root[data-theme="dark"] .question-meta .meta-grid > div {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+:root[data-theme="dark"] .eyebrow { color: var(--eyebrow); }
+
+:root[data-theme="dark"] .menu-item kbd,
+:root[data-theme="dark"] .required-badge,
+:root[data-theme="dark"] .user-role {
+  border-color: var(--line);
+  background: var(--gray);
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .question-support details { color: var(--ink); }
+:root[data-theme="dark"] .guidance-icon,
+:root[data-theme="dark"] .inventory-empty > span {
+  background: var(--soft-green);
+  color: var(--positive-text);
+}
+:root[data-theme="dark"] .meta-icon { background: var(--gray); color: var(--muted); }
+:root[data-theme="dark"] .details-summary-copy b { color: var(--ink); }
+:root[data-theme="dark"] .details-summary-copy small,
+:root[data-theme="dark"] .status-label,
+:root[data-theme="dark"] .question-meta .meta-grid label { color: var(--muted); }
+:root[data-theme="dark"] .details-chevron { border-color: var(--muted); }
+:root[data-theme="dark"] .guidance { color: var(--ink); }
+:root[data-theme="dark"] .guidance-label { color: var(--positive-text); }
+:root[data-theme="dark"] .guidance-item.watch .guidance-label { color: var(--warning-text); }
+:root[data-theme="dark"] .rubric-panel { border-color: var(--line); }
+
+:root[data-theme="dark"] .entity-header,
+:root[data-theme="dark"] .cal-head,
+:root[data-theme="dark"] .cal-grid td,
+:root[data-theme="dark"] .cal-grid td.is-outside,
+:root[data-theme="dark"] .cal-grid td.is-weekend,
+:root[data-theme="dark"] .cal-grid td.is-outside.is-weekend,
+:root[data-theme="dark"] .agenda-row,
+:root[data-theme="dark"] table.data th,
+:root[data-theme="dark"] table.data tbody tr:hover,
+:root[data-theme="dark"] .workbench-footer,
+:root[data-theme="dark"] .compact-metric,
+:root[data-theme="dark"] .information-quality > div,
+:root[data-theme="dark"] .status-guide,
+:root[data-theme="dark"] .guidance,
+:root[data-theme="dark"] .question-support details,
+:root[data-theme="dark"] .guidance-item,
+:root[data-theme="dark"] .rubric li,
+:root[data-theme="dark"] .inventory-empty {
+  border-color: var(--line);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .cal-event:hover { background: var(--surface-hover); }
+:root[data-theme="dark"] .cal-event.tone-progress,
+:root[data-theme="dark"] .message.warning,
+:root[data-theme="dark"] .notice,
+:root[data-theme="dark"] .guidance-item.watch { background: var(--warning-surface); }
+:root[data-theme="dark"] .cal-event.tone-next { background: var(--info-surface); }
+
+:root[data-theme="dark"] .assistant-assistant .assistant-text {
+  border-color: var(--line);
+  border-left-color: var(--green);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .assistant-status,
+:root[data-theme="dark"] .auth-notice.error { color: var(--danger-text); }
+
+:root[data-theme="dark"] .question-status,
+:root[data-theme="dark"] .badge.exploring,
+:root[data-theme="dark"] .badge.fixed { border-color: var(--line); background: var(--gray); color: var(--muted); }
+:root[data-theme="dark"] .question-status.confirmed,
+:root[data-theme="dark"] .badge.live,
+:root[data-theme="dark"] .badge.added { border-color: var(--positive-border); background: var(--soft-green); color: var(--positive-text); }
+:root[data-theme="dark"] .question-status.assumed,
+:root[data-theme="dark"] .badge.progress,
+:root[data-theme="dark"] .badge.investigating { border-color: var(--warning-border); background: var(--warning-surface); color: var(--warning-text); }
+:root[data-theme="dark"] .question-status.not-applicable,
+:root[data-theme="dark"] .badge.next,
+:root[data-theme="dark"] .badge.changed { border-color: var(--info-border); background: var(--info-surface); color: var(--info-text); }
+:root[data-theme="dark"] .question-status.conflicting,
+:root[data-theme="dark"] .badge.security,
+:root[data-theme="dark"] .badge.open { border-color: var(--danger-border); background: var(--soft-red); color: var(--danger-text); }
+
+:root[data-theme="dark"] .message.success > b,
+:root[data-theme="dark"] .hosted-bar .hosted-status.is-saved,
+:root[data-theme="dark"] .issue-workaround b,
+:root[data-theme="dark"] .plan-why,
+:root[data-theme="dark"] .ws-state-good { color: var(--positive-text); }
+:root[data-theme="dark"] .message.error > b,
+:root[data-theme="dark"] .ws-state-bad { color: var(--danger-text); }
+:root[data-theme="dark"] .message.warning > b,
+:root[data-theme="dark"] .kpi.warn .kpi-value,
+:root[data-theme="dark"] .agenda-row.tone-progress .agenda-date { color: var(--warning-text); }
+
+:root[data-theme="dark"] .bar,
+:root[data-theme="dark"] .compact-metric > i,
+:root[data-theme="dark"] .chart-track { background: var(--bar-track); }
+:root[data-theme="dark"] .information-quality { border-color: var(--line); background: var(--line); }
+:root[data-theme="dark"] .status-benefit { border-color: var(--line); background: var(--soft-green); color: var(--positive-text); }
+:root[data-theme="dark"] .status-chip.alert { background: var(--soft-red); color: var(--danger-text); }
+
+@media print {
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --ink: #1b1b1b;
+    --foundation: #000;
+    --charcoal: #1e1e1e;
+    --gray: #f6f6f6;
+    --line: #dbd8d2;
+    --muted: #66706d;
+    --soft-green: #e9fff6;
+    --soft-red: #fff0ef;
+    --surface: #fff;
+    --surface-subtle: #fafbfa;
+    --canvas: #fff;
+    --canvas-top: #fff;
+    --control-border: #abb1af;
+    --positive-text: #1d6b4f;
+    --danger-text: #94322f;
+    --warning-text: #8a5e10;
+    --info-text: #40607a;
+    --edge-muted: #b9c2be;
+    --link: #245f4b;
+    --inverse-surface: #1b1b1b;
+    --inverse-text: #fff;
+  }
+  :root[data-theme="dark"] body { background: var(--white); color: var(--print-ink); }
+}
+

@@ -1,0 +1,131 @@
+/* Data tables.
+ *
+ * The design system had no table styling before the workspace: every earlier
+ * page was cards, lists or a form. Clients, projects, people, systems,
+ * memberships and access requests are all dense multi-column data, where one
+ * card per row costs a screen of scrolling to read six facts.
+ *
+ * Every table must be wrapped in .table-scroll. The wrapper owns the
+ * horizontal overflow so a wide table scrolls inside itself and the page body
+ * never does -- the rule from 04_frontend_and_design_system.md, and the reason
+ * this is a component rather than bare element selectors. */
+
+.table-scroll {
+    /* A containing block for absolutely-positioned descendants. Without it, a
+     * .sr-only label inside a wide table is positioned against the initial
+     * containing block instead, escapes this element's clip entirely, and
+     * widens the page by its static offset -- 47px of body scroll on the client
+     * access table at 390px, measured. An overflow ancestor does not clip an
+     * absolutely-positioned box unless it is also its containing block. */
+    position: relative;
+    overflow-x: auto;
+    /* Vertical is visible so a focus ring on a row control is not clipped. */
+    overflow-y: visible;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    /* Momentum scrolling on touch, and a scrollbar that does not shift layout. */
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+table.data {
+    width: 100%;
+    /* fixed would truncate names; auto lets the widest column claim what it needs
+     * and the wrapper handles the overflow. */
+    table-layout: auto;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+table.data caption {
+    padding: 10px 12px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: left;
+}
+
+table.data th,
+table.data td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    /* break-word, not anywhere. `anywhere` lets the browser shrink a column by
+     * breaking mid-word, which turned a long client name into a one-character
+     * column on a phone. The wrapper scrolls, so a column is allowed to claim
+     * the width it needs; only a single unbreakable token (a long URL) is
+     * broken up. */
+    overflow-wrap: break-word;
+}
+
+table.data thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fbfbfb;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+table.data tbody tr:last-child th,
+table.data tbody tr:last-child td { border-bottom: 0; }
+
+table.data tbody tr:hover { background: #fcfdfc; }
+
+/* The identifying column: the one that must stay legible at any width. */
+table.data th[scope="row"],
+table.data .cell-name {
+    font-weight: 700;
+    min-width: 12ch;
+}
+
+table.data .cell-name a { overflow-wrap: anywhere; }
+
+/* Columns that should not wrap mid-value. */
+table.data .cell-tight { white-space: nowrap; }
+
+/* Right-aligned action column. */
+table.data .cell-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+table.data .cell-actions form { display: inline; }
+
+/* A secondary line under the main value -- a title under a name, a client
+ * under a project -- instead of another column. */
+table.data .cell-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+table.data .cell-empty { color: var(--muted); font-style: italic; }
+
+/* An archived or inactive row: still readable, visibly not current. */
+table.data tr.is-muted th,
+table.data tr.is-muted td { color: var(--muted); }
+
+@media (max-width: 620px) {
+    table.data { font-size: 13px; }
+    table.data th,
+    table.data td { padding: 8px 10px; }
+
+    /* Sticky headers fight the small viewport more than they help. */
+    table.data thead th { position: static; }
+}
+
+@media print {
+    .table-scroll { overflow: visible; border-color: #ddd; }
+    table.data thead th { position: static; }
+    table.data tbody tr:hover { background: transparent; }
+}
+

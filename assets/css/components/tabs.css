@@ -1,0 +1,12 @@
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.tab { border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 10px 12px; color: var(--muted); font-weight: 700; white-space: nowrap; transition: color .18s ease, border-color .18s ease; }
+.tab.active { border-color: var(--green); color: var(--ink); }
+.view { display: none; }
+.view.active { display: block; }
+
+@media print {
+  .tabs { display: none !important; }
+  .view { display: none !important; }
+  .view#report { display: block !important; }
+}
+

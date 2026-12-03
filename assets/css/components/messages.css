@@ -1,0 +1,67 @@
+/*
+ * Django messages framework output, rendered once in base.html so any page
+ * can flash a confirmation or a warning without its own markup.
+ *
+ * Distinct from .toast (components/toast.css): a toast is transient and
+ * JavaScript-driven, these persist until the next page load.
+ */
+.messages { display: grid; gap: 8px; margin: 0 0 18px; }
+.message {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
+  background: var(--surface);
+  padding: 12px 14px;
+}
+.message > b {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.message > span { min-width: 0; }
+
+.message.success { border-left-color: var(--green); background: var(--soft-green); }
+.message.success > b { color: #1d6b4f; }
+.message.error { border-left-color: var(--red); background: var(--soft-red); }
+.message.error > b { color: #94322f; }
+.message.warning { border-left-color: var(--amber); background: #fff8e8; }
+.message.warning > b { color: #8a5e10; }
+
+/* Dismiss control, added by static/js/messages.js. Pushed to the right so the
+   text keeps its own column and does not reflow when the button appears. */
+.message-dismiss {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 2px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.message-dismiss:hover { color: var(--ink); }
+
+/* Success and info messages fade out after a few seconds; warnings and errors
+   stay until dismissed. */
+.message.is-leaving {
+  opacity: 0;
+  transition: opacity .26s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* utilities.css already flattens transitions; stated here so the removal is
+     obviously instant rather than looking like a dropped animation. */
+  .message.is-leaving { transition: none; }
+}
+
+@media print {
+  .messages { display: none !important; }
+}
+

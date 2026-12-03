@@ -1,0 +1,266 @@
+/* Workspace shell: the sidebar rail and the pages that sit beside it.
+ *
+ * A new component rather than a reuse of .phase-nav. That rail belongs to the
+ * assessment and carries assessment semantics -- numbered phases, per-phase
+ * progress percentages, a completion state. Borrowing it because the geometry
+ * matches would mean every future change to assessment navigation silently
+ * moving the workspace, and vice versa.
+ *
+ * Nothing here defines a colour or a font: everything comes from tokens.css. */
+
+.workspace-shell {
+    display: grid;
+    /* 230px sits inside the 220-240 range the spec asks for. minmax(0,1fr) on
+     * the content column is what actually prevents body-level horizontal
+     * scroll: without the 0 minimum, a wide table forces the grid wider than
+     * the viewport instead of scrolling inside .table-scroll. */
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.workspace-shell-focus { grid-template-columns: minmax(0, 1fr); }
+
+/* --- The rail --------------------------------------------------------- */
+
+.workspace-rail {
+    position: sticky;
+    top: 18px;
+    display: grid;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 12px;
+}
+
+.workspace-rail h2 {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.workspace-rail a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid transparent;
+    padding: 8px 10px;
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.workspace-rail a:hover { border-color: var(--line); background: var(--gray); }
+
+/* aria-current is the styling hook, so the visual state cannot drift from the
+ * state assistive technology is told about. */
+.workspace-rail a[aria-current="page"] {
+    border-color: var(--green);
+    background: var(--soft-green);
+    font-weight: 700;
+}
+
+.workspace-rail .rail-count {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.workspace-rail a[aria-current="page"] .rail-count { color: inherit; }
+
+/* --- Page heading ----------------------------------------------------- */
+
+.workspace-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 16px;
+}
+
+.workspace-head .workspace-title { display: grid; gap: 5px; min-width: 0; }
+
+.workspace-head h1,
+.workspace-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+}
+
+.workspace-head p { margin: 0; color: var(--muted); max-width: 80ch; }
+
+.workspace-head .workspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Breadcrumb: Clients / Northwind / Invoice Triage */
+.workspace-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.workspace-crumbs a { color: var(--muted); }
+.workspace-crumbs a:hover { color: var(--ink); }
+.workspace-crumbs span[aria-hidden] { opacity: .55; }
+
+/* --- Facts strip ------------------------------------------------------ */
+
+/* Small labelled values under a heading: status, phase, target, my role. */
+.workspace-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.workspace-facts div { display: grid; gap: 2px; min-width: 0; }
+
+.workspace-facts dt,
+.workspace-facts .fact-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.workspace-facts dd,
+.workspace-facts .fact-value { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+
+/* --- Section heading within a page ------------------------------------ */
+
+.workspace-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 10px;
+}
+
+.workspace-section-head h2,
+.workspace-section-head h3 { margin: 0; }
+
+/* --- Compact alert rows ----------------------------------------------- */
+
+/* The dashboard shows alerts as one line each. The full card treatment -- title,
+ * body paragraph, action button -- pushed the charts and the project table below
+ * the fold, which turned an overview into an alert log. The reasoning is still
+ * there in full on the Alerts page; here it is one glanceable row. */
+.alert-rows {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+}
+
+.alert-row {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    gap: 11px;
+    align-items: baseline;
+    background: var(--surface);
+    padding: 9px 12px;
+}
+
+.alert-row .alert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    /* Nudged down to sit on the text baseline rather than the cap height. */
+    transform: translateY(3px);
+}
+
+.alert-row.sev-open .alert-dot { background: var(--red); }
+.alert-row.sev-progress .alert-dot { background: #e0a92c; }
+.alert-row.sev-next .alert-dot { background: #7d9db3; }
+
+.alert-row .alert-text { min-width: 0; }
+.alert-row .alert-text b { font-weight: 700; font-size: 14px; }
+.alert-row .alert-text small { display: block; color: var(--muted); font-size: 12px; }
+.alert-row .alert-go { font-size: 13px; white-space: nowrap; }
+
+@media (max-width: 620px) {
+    .alert-row { grid-template-columns: 9px minmax(0, 1fr); }
+    /* The link drops under the text rather than squeezing both. */
+    .alert-row .alert-go { grid-column: 2; }
+}
+
+/* --- Honest empty state ----------------------------------------------- */
+
+.workspace-empty {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    border: 1px dashed var(--line);
+    background: var(--surface);
+    padding: 22px;
+    color: var(--muted);
+}
+
+.workspace-empty strong { color: var(--ink); font-size: 15px; }
+.workspace-empty p { margin: 0; max-width: 62ch; }
+
+/* A planned-but-absent capability. A notice, never a disabled button that
+ * looks broken. */
+.workspace-planned {
+    border-left: 3px solid var(--line);
+    padding: 2px 0 2px 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* --- Narrow widths ---------------------------------------------------- */
+
+@media (max-width: 940px) {
+    .workspace-shell {
+        /* One column, rail first. Navigation stays visible -- it is not
+         * hidden behind a control on the way to a smaller screen. */
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .workspace-rail {
+        position: static;
+        /* Horizontal on narrow screens: a stack of nav items would push the
+         * page content below the fold. */
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .workspace-rail h2 { flex: 1 0 100%; }
+    .workspace-rail a { flex: 0 1 auto; }
+}
+
+@media (max-width: 620px) {
+    .workspace-head { gap: 10px; }
+    .workspace-head h1,
+    .workspace-head h2 { font-size: 19px; }
+    .workspace-head .workspace-actions { width: 100%; }
+    .workspace-facts { gap: 10px 16px; }
+}
+
+@media print {
+    .workspace-shell { grid-template-columns: minmax(0, 1fr); }
+    .workspace-rail { display: none; }
+}
+

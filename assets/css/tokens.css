@@ -1,0 +1,105 @@
+/*
+ * Advisory Hub design tokens — single source of truth for the whole project.
+ *
+ * These are the *real* brand values (previously they only won because
+ * advisory-hub-brand.css was the last <link> loaded in _agentic_calculator/index.html
+ * and beat app.css's generic placeholder tokens in the cascade). Loading
+ * order no longer matters: this file is the only place tokens are defined.
+ *
+ * Any app in this project (agentic_calculator, main, the non-admin side of
+ * ai_hub, etc.) should build on these variables instead of hardcoding colors.
+ */
+:root {
+  color-scheme: light;
+  --ink: #1b1b1b;
+  --foundation: #000;
+  --charcoal: #1e1e1e;
+  --white: #fff;
+  --gray: #f6f6f6;
+  --green: #82ffcf;
+  --red: #ef6461;
+  --amber: #f6bf4f;
+  --line: #dbd8d2;
+  --muted: #66706d;
+  --soft-green: #e9fff6;
+  --soft-red: #fff0ef;
+  --surface: #fff;
+  --surface-subtle: #fafbfa;
+  --canvas: #f6f6f6;
+  --canvas-top: #f1f2f1;
+  --control-border: #abb1af;
+  --positive-text: #1d6b4f;
+  --danger-text: #94322f;
+  --warning-text: #8a5e10;
+  --warning-surface: #fff8e8;
+  --info-text: #40607a;
+  --info-border: #c3d3dd;
+  --edge-muted: #b9c2be;
+  --link: #245f4b;
+  --on-accent: #10271e;
+  --inverse-surface: #1b1b1b;
+  --inverse-text: #fff;
+  --print-ink: #1b1b1b;
+  --radius: 2px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .045);
+  --shadow-floating: 0 14px 34px rgba(0, 0, 0, .22);
+  --shadow-dialog: 0 24px 70px rgba(0, 0, 0, .3);
+  --dialog-backdrop: rgba(9, 15, 12, .38);
+  --font-sans: "TWK Everett", Arial, Helvetica, sans-serif;
+  --font-mono: "TWK Everett Mono", "Courier New", monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf2ef;
+  --foundation: #080a09;
+  --charcoal: #111412;
+  --gray: #202522;
+  --line: #3e4944;
+  --muted: #aeb9b5;
+  --soft-green: #17372c;
+  --soft-red: #3b2222;
+  --surface: #181c1a;
+  --surface-subtle: #202522;
+  --canvas: #111512;
+  --canvas-top: #0d100f;
+  --control-border: #66716d;
+  --positive-text: #8ed9bb;
+  --danger-text: #ffaaa6;
+  --warning-text: #f4cf83;
+  --info-text: #a9c9df;
+  --edge-muted: #68736f;
+  --link: #9ee8cb;
+  --inverse-surface: #090b0a;
+  --placeholder: #8f9a96;
+  --eyebrow: #8ed9bb;
+  --surface-hover: #2a302d;
+  --warning-surface: #332b1b;
+  --info-surface: #1d2b34;
+  --violet-border: #7569c5;
+  --violet-surface: #282443;
+  --violet-text: #c2baff;
+  --positive-border: #397c62;
+  --warning-border: #80682f;
+  --info-border: #47677b;
+  --danger-border: #884b48;
+  --bar-track: #343b38;
+  --area-systems-dark: #74b9e2;
+  --area-data-dark: #55c9bc;
+  --area-process-dark: #68c59e;
+  --area-operations-dark: #e0b04f;
+  --area-rules-dark: #b59adc;
+  --area-people-dark: #e38bb0;
+  --area-exceptions-dark: #ec837e;
+  --area-dependencies-dark: #a6b7c8;
+  --area-evidence-dark: #a8c86c;
+  --relation-uses-dark: #79bff0;
+  --relation-feeds-dark: #5ed5c8;
+  --relation-depends-dark: #bca3e6;
+  --relation-triggers-dark: #efb45f;
+  --relation-handled-dark: #e78eb1;
+  --relation-part-dark: #7bcea0;
+  --relation-related-dark: #afbbb7;
+  --shadow: 0 12px 32px rgba(0, 0, 0, .28);
+}
+

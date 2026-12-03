@@ -1,0 +1,80 @@
+/* Application header and cross-application navigation.
+ *
+ * Extracted from Advisory Hub topbar.css. Proprietary logo and background
+ * assets are omitted. The dark chrome, dimensions and interaction states are
+ * retained through tokens and CSS gradients.
+ */
+.topbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 28px;
+  background-color: var(--foundation);
+  background-image: linear-gradient(112deg, var(--foundation), var(--charcoal));
+  color: var(--white);
+  border-bottom: 1px solid #303030;
+}
+.brand { display: flex; align-items: center; min-width: 0; gap: 18px; color: inherit; text-decoration: none; }
+.brand-copy { min-width: 0; border-left: 1px solid #424242; padding-left: 18px; }
+.brand-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--green);
+  font: 400 8px/1.2 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.brand-title { margin: 0; color: var(--white); font-size: 18px; font-weight: 300; letter-spacing: -.02em; }
+.brand-subtitle { margin: 2px 0 0; color: #aeb6b3; font-size: 11px; }
+.brand-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font: 400 10px/1 var(--font-mono);
+  letter-spacing: .04em;
+}
+.topnav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.topnav a {
+  display: block;
+  border: 1px solid transparent;
+  padding: 8px 11px;
+  color: #cfd4d2;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topnav a:hover { border-color: #5b5b5b; background: rgba(255, 255, 255, .06); color: #fff; }
+.topnav a[aria-current="page"] { border-color: var(--green); color: var(--green); }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+@media (max-width: 940px) {
+  .topbar { flex-wrap: wrap; row-gap: 11px; }
+  .brand { flex: 1 1 280px; }
+  .brand-subtitle { display: none; }
+  .topnav { flex: 1 0 100%; margin-left: 0; overflow-x: auto; }
+}
+@media (max-width: 620px) {
+  .topbar { padding: 14px 16px; }
+  .brand { gap: 12px; }
+  .brand-copy { padding-left: 12px; }
+  .brand-symbol { width: 36px; height: 36px; }
+  .brand-title { font-size: 15px; }
+  .topnav { margin-top: 2px; }
+}
+@media print {
+  .topbar { background: #fff; color: var(--ink); padding: 0 0 8px; border-bottom: 2px solid var(--ink); }
+  .brand-title { color: var(--ink); }
+  .brand-symbol, .brand-kicker, .brand-subtitle, .topnav, .topbar-actions { display: none !important; }
+  .brand-copy { border-left: 0; padding-left: 0; }
+}
+

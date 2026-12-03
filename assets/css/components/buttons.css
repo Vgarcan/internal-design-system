@@ -1,0 +1,31 @@
+.button {
+  min-height: 36px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.button.primary { border-color: var(--green); background: var(--green); color: var(--on-accent); }
+.button.primary:hover { border-color: var(--inverse-surface); background: var(--inverse-surface); color: var(--inverse-text); }
+.button.danger { border-color: var(--red); color: #a72f2c; }
+.button.small { padding: 6px 9px; font-size: 12px; }
+.button.ghost { border-color: var(--line); color: var(--muted); }
+.button.ghost:hover,
+.button:not(.primary):not(.danger):hover { border-color: var(--inverse-surface); background: var(--inverse-surface); color: var(--inverse-text); }
+.button:disabled { cursor: not-allowed; opacity: .45; }
+
+/* Anchors styled as buttons. Scoped to a.button on purpose: <button> is
+   inline-block by default and the calculator's existing buttons are laid
+   out around that, so their display stays untouched. */
+a.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+@media (max-width: 620px) {
+  .toolbar .button { width: 100%; }
+}
+

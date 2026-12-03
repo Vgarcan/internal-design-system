@@ -1,0 +1,19 @@
+/* Advisory Hub notice and recommendation patterns. */
+.notice {
+  border-left: 4px solid var(--amber);
+  background: var(--warning-surface);
+  border-radius: 3px;
+  padding: 10px;
+  margin: 9px 0;
+}
+.notice.high { border-left-color: var(--red); background: var(--soft-red); }
+.notice p { margin: 3px 0; }
+.notice small { color: var(--muted); }
+.recommendation {
+  background: var(--soft-green);
+  border-left: 4px solid var(--green);
+  border-radius: 0;
+  padding: 14px;
+}
+.recommendation h3 { margin: 0 0 4px; font-size: 17px; }
+

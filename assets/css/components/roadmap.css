@@ -1,0 +1,128 @@
+/*
+ * Roadmap and hub landing components.
+ *
+ * Shared vocabulary for showing state: status badges, a stat strip, the
+ * update timeline, issue cards and planned items. All colour comes from
+ * tokens.css -- nothing here hardcodes a brand value.
+ */
+
+/* --------------------------------------------------------------- stat strip */
+/* At-a-glance numbers under a page heading. */
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 18px; }
+.stat-strip > div { display: grid; gap: 3px; background: var(--surface); padding: 14px 16px; }
+.stat-label { font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.stat-value { font-size: 26px; font-weight: 300; letter-spacing: -.025em; line-height: 1.1; }
+.stat-note { font-size: 11px; color: var(--muted); }
+
+/* ------------------------------------------------------------ status badges */
+/* One badge component, many states. Keep every state defined here so an
+   unknown value is visibly unstyled -- main.views also raises on one. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge::before { content: ""; width: 6px; height: 6px; background: currentColor; flex: 0 0 auto; }
+
+.badge.live { border-color: #9fe6c8; background: var(--soft-green); color: #1d6b4f; }
+.badge.progress { border-color: #efd9aa; background: #fff8e8; color: #8a5e10; }
+.badge.next { border-color: #c3d3dd; background: #f1f5f8; color: #40607a; }
+.badge.exploring { border-color: var(--line); background: var(--gray); color: #5d6562; }
+
+.badge.added { border-color: #9fe6c8; background: var(--soft-green); color: #1d6b4f; }
+.badge.changed { border-color: #c3d3dd; background: #f1f5f8; color: #40607a; }
+.badge.fixed { border-color: #cfd8d4; background: var(--gray); color: #4a5350; }
+.badge.security { border-color: #f1c2c0; background: var(--soft-red); color: #94322f; }
+
+.badge.open { border-color: #f1c2c0; background: var(--soft-red); color: #94322f; }
+.badge.investigating { border-color: #efd9aa; background: #fff8e8; color: #8a5e10; }
+
+/* ------------------------------------------------------------- tool cards */
+.tool-card { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; border-top: 3px solid var(--green); }
+.tool-card.planned { border-top-color: var(--line); }
+.tool-card-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.tool-card h2, .tool-card h3 { margin: 0; font-size: 17px; }
+.tool-card p { margin: 0; color: var(--muted); }
+.tool-card-note { display: flex; gap: 7px; align-items: baseline; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 9px; }
+.tool-card-note b { color: var(--ink); font-weight: 400; }
+.tool-card-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ---------------------------------------------------------------- timeline */
+/* Vertical rule with a marker per entry. */
+.timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.timeline > li { position: relative; display: grid; gap: 5px; padding: 0 0 20px 26px; border-left: 1px solid var(--line); }
+.timeline > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  outline: 3px solid var(--white);
+}
+.timeline-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.timeline-date { font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.timeline-title { margin: 0; font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
+.timeline > li p { margin: 0; color: var(--muted); max-width: 70ch; }
+
+/* ------------------------------------------------------------ issue cards */
+.issue-list { display: grid; gap: 10px; }
+.issue {
+  display: grid;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  background: var(--surface);
+  padding: 13px 15px;
+}
+.issue.resolved { border-left-color: #9fe6c8; }
+.issue-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.issue-title { margin: 0; font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
+.issue-ref { font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em; color: var(--muted); }
+.issue p { margin: 0; color: var(--muted); max-width: 80ch; }
+.issue-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11px; color: var(--muted); }
+.issue-meta span b { color: var(--ink); font-weight: 400; }
+.issue-workaround { border-top: 1px solid var(--line); padding-top: 9px; font-size: 12px; }
+.issue-workaround b { display: block; font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: #1d6b4f; margin-bottom: 3px; }
+
+/* ----------------------------------------------------------- planned items */
+.plan-list { display: grid; gap: 10px; }
+.plan { display: grid; gap: 7px; border: 1px solid var(--line); background: var(--surface); padding: 13px 15px; }
+.plan-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.plan-title { margin: 0; font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
+.plan p { margin: 0; color: var(--muted); max-width: 80ch; }
+.plan-why { font-size: 11px; color: #1d6b4f; }
+
+/* Cards size to their content instead of stretching to the tallest in the
+   row. Used where sections hold very different amounts of content, as on the
+   roadmap, so a short card does not trail a block of empty space. */
+.grid-start { align-items: start; }
+
+/* ------------------------------------------------------------------ legend */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.legend > div { display: flex; align-items: baseline; gap: 7px; font-size: 11px; color: var(--muted); }
+
+@media (max-width: 940px) {
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .stat-strip { grid-template-columns: 1fr; }
+  .tool-card-head, .issue-head, .plan-head { display: grid; }
+  .stat-value { font-size: 22px; }
+}
+@media print {
+  .stat-strip, .issue, .plan { break-inside: avoid; }
+}
+

@@ -1,0 +1,28 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  padding: 17px;
+}
+.card h2 { font-size: 17px; margin: 0 0 5px; }
+.card h3 { font-size: 14px; margin: 15px 0 7px; }
+.intro { color: var(--muted); margin: 0 0 14px; }
+
+@media print {
+  .card { box-shadow: none; padding: 10px; border-color: #aaa; break-inside: avoid; }
+}
+
+/* Why the deterministic engine chose this pattern, stated as the rule that
+ * decided it. Quieter than the recommendation itself: it defends the verdict,
+ * it is not the verdict (U4). */
+.recommendation-basis {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.recommendation-basis b { color: var(--ink); }
+

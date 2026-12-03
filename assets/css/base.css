@@ -1,0 +1,39 @@
+/*
+ * Base reset + default element typography. Requires tokens.css and
+ * fonts.css to be loaded first.
+ */
+* { box-sizing: border-box; }
+
+html { background: var(--canvas); }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--canvas-top) 0, var(--canvas) 220px);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 300;
+  letter-spacing: -.012em;
+}
+
+button, input, select, textarea { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible { outline: 3px solid rgba(130, 255, 207, .65); outline-offset: 1px; }
+
+h1, h2, h3,
+.metric-value,
+.information-quality b { font-weight: 300; letter-spacing: -.025em; }
+
+b, strong, label, .button { font-weight: 400; }
+
+img { max-width: 100%; }
+a { color: var(--link); }
+
+@media print {
+  body { background: #fff; font-family: var(--font-sans); font-size: 10px; }
+}
+
